@@ -35,6 +35,17 @@ view: vw_data_by_gender_age_group {
     label: "אוכלוסייה"
     type: string
     sql: ${TABLE}.population ;;
+    order_by_field: sp
+  }
+
+  dimension: sp {
+    type: number
+    hidden: yes
+    sql: case when ${population} = 'נשים' then 1
+              when ${population} = 'גברים' then 3
+              else 2
+    end ;;
+
   }
 
   dimension: source {
